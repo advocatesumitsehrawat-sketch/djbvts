@@ -33,7 +33,7 @@ export default function CSVtoPDFPage() {
         const parsed = results.data || [];
         // Derive headers from union of keys across rows
         const cols = Array.from(
-          parsed.reduce<Set<string>>((acc, r) => {
+          (parsed as Record<string, unknown>[]).reduce<Set<string>>((acc, r) => {
             Object.keys(r || {}).forEach((k) => acc.add(k));
             return acc;
           }, new Set<string>())
