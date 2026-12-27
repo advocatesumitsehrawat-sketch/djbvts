@@ -53,7 +53,8 @@ export async function POST(req: NextRequest) {
     const pdfUrl = `/api/reports/${r.id}/pdf`;
     const verificationUrl = `/verify/${r.verificationSlug}`;
     return NextResponse.json({ id: r.id, pdfUrl, verificationUrl }, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("POST /api/reports failed", error)
     return NextResponse.json({ message: "Failed to create report" }, { status: 500 });
   }
 }
